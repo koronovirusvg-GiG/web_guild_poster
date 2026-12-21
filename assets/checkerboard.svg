@@ -1,0 +1,31 @@
+<svg width="156" height="489" viewBox="0 0 156 489" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <style>
+        @keyframes motion0 { to { transform: translate(0px,164px) } }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important } }
+    </style>
+  <g clip-path="url(#ref0)">
+    <g style="transform-box:fill-box;transform-origin:center;animation:motion0 3s linear infinite">
+      <rect x="-4" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" y="82" width="82" height="82" fill="#FFD299"/>
+      <rect x="-4" y="164" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" y="246" width="82" height="82" fill="#FFD299"/>
+      <rect x="-4" y="328" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" y="410" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" width="82" height="82" fill="#560B10"/>
+      <rect x="-4" y="82" width="82" height="82" fill="#560B10"/>
+      <rect x="78" y="164" width="82" height="82" fill="#560B10"/>
+      <rect x="-4" y="246" width="82" height="82" fill="#560B10"/>
+      <rect x="78" y="328" width="82" height="82" fill="#560B10"/>
+      <rect x="-4" y="410" width="82" height="82" fill="#560B10"/>
+      <rect x="-4" y="-164" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" y="-82" width="82" height="82" fill="#FFD299"/>
+      <rect x="78" y="-164" width="82" height="82" fill="#560B10"/>
+      <rect x="-4" y="-82" width="82" height="82" fill="#560B10"/>
+    </g>
+  </g>
+  <defs>
+    <clipPath id="ref0">
+      <rect width="156" height="489" fill="white"/>
+    </clipPath>
+  </defs>
+</svg>

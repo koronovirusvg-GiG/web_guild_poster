@@ -1,0 +1,46 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629" height="1043" viewBox="0 0 629 1043" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <style>
+        @keyframes motion0 { 0%,12% {transform:rotate(0)} 20%,37% {transform:rotate(90deg)} 45%,62% {transform:rotate(180deg)} 70%,87% {transform:rotate(270deg)} 95%,100% {transform:rotate(360deg)} }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important } }
+    </style>
+  <g clip-path="url(#ref0)">
+    <rect width="1043" height="629" transform="matrix(0 1 -1 0 629 0)" fill="#B73520"/>
+    <g style="transform-box:fill-box;transform-origin:center;animation:motion0 12s cubic-bezier(.25,.05,.22,1) infinite">
+      <g>
+        <circle cx="314.498" cy="521.502" r="248.901" stroke-width="5.48132" stroke="#EFB278"/>
+        <circle cx="314.498" cy="521.502" r="315.894" stroke-width="5.48132" stroke="#EFB278"/>
+        <circle cx="314.499" cy="521.505" r="382.887" stroke-width="5.48132" stroke="#EFB278"/>
+        <circle cx="314.498" cy="521.506" r="468.921" stroke-width="5.48132" stroke="#EFB278"/>
+        <circle cx="314.5" cy="521.5" r="527.759" stroke-width="5.48132" stroke="#EFB278"/>
+        <g>
+          <use xlink:href="#ref1" fill="#EFB278"/>
+          <mask id="ref3" fill="white">
+            <use xlink:href="#ref1"/>
+          </mask>
+          <path d="M-216 521.18L288.07 516.58L-184.03 339.85L291.22 507.93L-91.96 180.39L297.14 500.87L49.09 62.03L305.11 496.27L222.12-0.95L314.18 494.67L406.25-0.95L323.25 496.27L579.27 62.03L331.22 500.87L720.32 180.39L337.14 507.93L812.39 339.85L340.29 516.58L844.36 521.18L340.29 525.78L812.39 702.51L337.14 534.43L720.32 861.97L331.22 541.49L579.27 980.33L323.25 546.09L406.25 1043.3L314.18 547.69L222.12 1043.3L305.11 546.09L49.09 980.33L297.14 541.49L-91.96 861.97L291.22 534.43L-184.03 702.51L288.07 525.78L-216 521.18Z" stroke-width="10.9626" stroke="#EFB278" mask="url(#ref3)"/>
+        </g>
+        <g filter="url(#ref4)">
+          <circle cx="312.097" cy="522.078" r="67.4184" fill="#EFB278" stroke-width="6.80605" stroke="#560B10"/>
+          <circle cx="312.043" cy="522.106" r="59.4566" fill="#560B10"/>
+          <path d="M299.2 515.75L281.75 491.88L305.61 509.33L312.01 468.1L318.41 509.33L342.27 491.88L324.82 515.75L366.06 522.14L324.82 528.54L342.27 552.4L318.41 534.96L312.01 576.19L305.61 534.96L281.75 552.4L299.2 528.54L257.97 522.14L299.2 515.75ZM311.99 526.82L316.62 522.19L311.99 517.55L307.36 522.19L311.99 526.82Z" fill="#EFB278"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <defs>
+    <filter id="ref4" x="215.698" y="425.678" width="192.8" height="192.802" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset/>
+      <feGaussianBlur stdDeviation="12.7898"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1474_15844"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1474_15844" result="shape"/>
+    </filter>
+    <clipPath id="ref0">
+      <rect width="1043" height="629" fill="white" transform="matrix(0 1 -1 0 629 0)"/>
+    </clipPath>
+    <path id="ref1" d="M-216 521.18L288.07 516.58L-184.03 339.85L291.22 507.93L-91.96 180.39L297.14 500.87L49.09 62.03L305.11 496.27L222.12-0.95L314.18 494.67L406.25-0.95L323.25 496.27L579.27 62.03L331.22 500.87L720.32 180.39L337.14 507.93L812.39 339.85L340.29 516.58L844.36 521.18L340.29 525.78L812.39 702.51L337.14 534.43L720.32 861.97L331.22 541.49L579.27 980.33L323.25 546.09L406.25 1043.3L314.18 547.69L222.12 1043.3L305.11 546.09L49.09 980.33L297.14 541.49L-91.96 861.97L291.22 534.43L-184.03 702.51L288.07 525.78L-216 521.18Z"/>
+  </defs>
+</svg>

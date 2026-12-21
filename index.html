@@ -1,15 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    
-    <meta name="Poster" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Шире шаг — Гильдия путников</title>
     <link rel="stylesheet" href="styles/style.css">
-    <title>The Wayfarers' Guild Poster</title>
 </head>
 <body>
-
+    <main class="poster">
+        <h1 class="hero">
+            <picture>
+                <source media="(min-width: 2240px)" srcset="assets/hero-wide.svg">
+                <img src="assets/hero.svg" alt="Шире шаг">
+            </picture>
+        </h1>
+        <figure class="queen">
+            <img src="assets/queen.svg" alt="Заказы короны">
+            <img class="queen-portrait" src="assets/queen-portrait.webp" alt="">
+            <img class="orders" src="assets/orders.svg" alt="">
+        </figure>
+        <figure class="guild">
+            <img src="assets/guild.svg" alt="Гильдия">
+        </figure>
+        <figure class="checkerboard">
+            <img src="assets/checkerboard.svg" alt="">
+        </figure>
+        <figure class="sun">
+            <img src="assets/sun.svg" alt="">
+        </figure>
+        <figure class="moon">
+            <img src="assets/moon.svg" alt="">
+        </figure>
+        <figure class="star-pattern">
+            <img src="assets/star-pattern.svg" alt="">
+        </figure>
+        <figure class="compass">
+            <img src="assets/compass.svg" alt="Компас">
+        </figure>
+        <figure class="scroll">
+            <img src="assets/scroll.svg" alt="Делай карты">
+            <img class="hand" src="assets/hand.webp" alt="">
+        </figure>
+        <figure class="pathfinders">
+            <img src="assets/pathfinders.svg" alt="Дорога к чудесам">
+            <img class="journey" src="assets/journey.svg" alt="">
+            <div class="procession" aria-hidden="true">
+                <span class="scout"></span>
+                <span class="scout"></span>
+                <span class="scout"></span>
+                <span class="scout"></span>
+                <span class="scout"></span>
+                <span class="scout"></span>
+            </div>
+        </figure>
+        <figure class="castle-route">
+            <img src="assets/castle-route.svg" alt="Путь от замка к цели">
+        </figure>
+        <figure class="dragon">
+            <img src="assets/dragon.svg" alt="Дракон">
+        </figure>
+        <figure class="priestess">
+            <img src="assets/priestess.svg" alt="Жрица">
+            <img class="portrait" src="assets/portrait.webp" alt="">
+        </figure>
+        <figure class="map" role="img" aria-label="Карта гильдии"></figure>
+        <figure class="secret-tower">
+            <img src="assets/secret-tower.svg" alt="Тайная башня">
+            <img class="tower" src="assets/tower.webp" alt="">
+        </figure>
+        <figure class="star-marquee">
+            <img src="assets/star-marquee.svg" alt="">
+        </figure>
+        <div class="border-left" aria-hidden="true"></div>
+        <div class="border-right" aria-hidden="true"></div>
+        <div class="dragon-border" aria-hidden="true">
+            <img src="assets/star-marquee.svg" alt="">
+        </div>
+        <footer class="join-guild">
+            <picture>
+                <source media="(min-width: 2240px)" srcset="assets/join-guild-wide.svg">
+                <source media="(max-width: 395px)" srcset="assets/join-guild-small.svg">
+                <source media="(max-width: 599px)" srcset="assets/join-guild-mobile.svg">
+                <img src="assets/join-guild.svg" alt="Вступай в гильдию. Регистрируйся по QR-коду. Набор открыт.">
+            </picture>
+        </footer>
+    </main>
 </body>
 </html>
