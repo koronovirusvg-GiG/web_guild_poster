@@ -57,11 +57,26 @@ body {
     fill: #2f2c29;
 }
 
-.portrait,
-.tower,
-.hand,
+.poster img,
+.poster picture,
 .procession {
     pointer-events: none;
+    user-select: none;
+}
+
+.lettering text,
+.ribbon {
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.lettering text {
+    pointer-events: all;
+}
+
+.guild text:hover {
+    animation-play-state: paused;
 }
 
 .queen .lettering {
