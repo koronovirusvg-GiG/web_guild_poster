@@ -5,6 +5,7 @@ body {
 .poster {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     isolation: isolate;
     aspect-ratio: var(--poster-width) / var(--poster-height);
 }
@@ -75,10 +76,6 @@ body {
     pointer-events: all;
 }
 
-.guild text:hover {
-    animation-play-state: paused;
-}
-
 .queen .lettering {
     fill: #ffd299;
 }
@@ -93,19 +90,29 @@ body {
     fill: black;
 }
 
-.guild text {
-    fill: #faebd3;
-    animation: wander 20s linear infinite;
+/* В системе 809 × 489 контур слова занимает x = 104…706, y = 201…285. */
+.guild g {
+    animation: bounce-horizontal 4s linear -2s infinite alternate;
 }
 
-@keyframes wander {
-    0%, 100% { transform: translate(0, 0); }
-    14% { transform: translate(102px, 125px); }
-    22% { transform: translate(50px, 195px); }
-    44% { transform: translate(-102px, -35px); }
-    60% { transform: translate(10px, -195px); }
-    74% { transform: translate(102px, -45px); }
-    91% { transform: translate(-65px, 195px); }
+.guild text {
+    fill: #faebd3;
+    animation: bounce-vertical 6.4s linear -3.2s infinite alternate;
+}
+
+.guild:active g,
+.guild:active text {
+    animation-play-state: paused;
+}
+
+@keyframes bounce-horizontal {
+    from { transform: translateX(-104px); }
+    to { transform: translateX(103px); }
+}
+
+@keyframes bounce-vertical {
+    from { transform: translateY(-201px); }
+    to { transform: translateY(204px); }
 }
 
 .hero,
@@ -178,21 +185,21 @@ picture {
 }
 
 .scroll .hand {
-    transform-origin: 31% 96%;
+    transform-origin: center bottom;
     animation: shake 0.72s ease-in-out infinite;
 }
 
 @keyframes shake {
     0%, 100% {
-        transform: translateY(3%) rotate(9deg) scale(1.09);
+        transform: translateY(10%) rotate(9deg) scale(1.16);
     }
 
     44% {
-        transform: translateY(-2%) rotate(-12deg) scale(1.09);
+        transform: translateY(13%) rotate(-12deg) scale(1.16);
     }
 
     65% {
-        transform: rotate(-5deg) scale(1.09);
+        transform: translateY(6%) rotate(-5deg) scale(1.16);
     }
 }
 
@@ -240,7 +247,6 @@ picture {
 
 .star-marquee img,
 .dragon-border img,
-.star-pattern img,
 .compass img,
 .scroll img {
     position: absolute;
@@ -252,6 +258,8 @@ picture {
 
 .star-pattern img {
     height: 190.77%;
+    object-fit: cover;
+    object-position: center top;
 }
 
 .compass img {
@@ -359,6 +367,11 @@ picture {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .guild g,
+    .guild text {
+        animation: none;
+    }
+
     .poster * {
         animation-play-state: paused;
     }
@@ -1056,9 +1069,9 @@ picture {
     }
 
     .guild {
-        --x: -5;
+        --x: 0;
         --y: 1829;
-        --width: 647;
+        --width: 642;
         --height: 391;
     }
 
