@@ -1,10 +1,15 @@
-/* Авторские надписи сохранены в кривых SVG из макета. */
-body {
-    font-family: Georgia, "Times New Roman", serif;
+@font-face {
+    font-family: "Guild Display";
+    src: url("../assets/fonts/guild-display.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
 }
 
-h1,
-h2 {
-    font-weight: normal;
-    line-height: 1;
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
 }

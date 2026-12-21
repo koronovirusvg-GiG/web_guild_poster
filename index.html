@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Шире шаг — Гильдия путников</title>
+    <link rel="preload" href="assets/fonts/guild-display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
@@ -11,16 +12,25 @@
         <h1 class="hero">
             <picture>
                 <source media="(min-width: 2240px)" srcset="assets/hero-wide.svg">
-                <img src="assets/hero.svg" alt="Шире шаг">
+                <img src="assets/hero.svg" alt="">
             </picture>
+            <svg role="img" aria-label="Шире шаг" class="lettering" viewBox="0 0 1920 1340" preserveAspectRatio="none">
+                <text x="143 549 954 1349" y="532" font-size="390">Шире</text>
+                <text x="139 681 1210" y="1142" font-size="520">Шаг</text>
+            </svg>
         </h1>
         <figure class="queen">
-            <img src="assets/queen.svg" alt="Заказы короны">
+            <img src="assets/queen.svg" alt="">
             <img class="queen-portrait" src="assets/queen-portrait.webp" alt="">
-            <img class="orders" src="assets/orders.svg" alt="">
+            <svg role="img" aria-label="Заказы короны" class="lettering" viewBox="0 0 798 1532" preserveAspectRatio="none">
+                <text x="261" y="1418" font-size="46">Заказы</text>
+                <text x="261" y="1477" font-size="46">короны</text>
+            </svg>
         </figure>
         <figure class="guild">
-            <img src="assets/guild.svg" alt="Гильдия">
+            <svg role="img" aria-label="Гильдия" class="lettering" viewBox="0 0 809 489" preserveAspectRatio="none">
+                <text x="100 187 273 360 445 532 619" y="285" font-size="83">Гильдия</text>
+            </svg>
         </figure>
         <figure class="checkerboard">
             <img src="assets/checkerboard.svg" alt="">
@@ -38,12 +48,17 @@
             <img src="assets/compass.svg" alt="Компас">
         </figure>
         <figure class="scroll">
-            <img src="assets/scroll.svg" alt="Делай карты">
+            <svg role="img" aria-label="Делай карты" class="lettering" viewBox="0 0 493 458" preserveAspectRatio="xMidYMin slice">
+                <text x="119" y="63" font-size="46">Делай</text>
+                <text x="119" y="121" font-size="46">карты</text>
+            </svg>
             <img class="hand" src="assets/hand.webp" alt="">
         </figure>
         <figure class="pathfinders">
-            <img src="assets/pathfinders.svg" alt="Дорога к чудесам">
-            <img class="journey" src="assets/journey.svg" alt="">
+            <img src="assets/pathfinders.svg" alt="">
+            <svg role="img" aria-label="Дорога к чудесам" class="lettering journey" viewBox="190 60 1540 130" preserveAspectRatio="none">
+                <text x="190" y="167" font-size="91" word-spacing="28">Дорога к чудесам</text>
+            </svg>
             <div class="procession" aria-hidden="true">
                 <span class="scout"></span>
                 <span class="scout"></span>
@@ -60,12 +75,19 @@
             <img src="assets/dragon.svg" alt="Дракон">
         </figure>
         <figure class="priestess">
-            <img src="assets/priestess.svg" alt="Жрица">
+            <img src="assets/priestess.svg" alt="">
+            <svg role="img" aria-label="Жрица гильдии" class="lettering" viewBox="0 0 604 475" preserveAspectRatio="none">
+                <text x="28 28 28 28 28" y="157 207 257 307 368" font-size="45">Жрица</text>
+                <text x="92 92 92 92 92 92 92" y="113 163 213 262 312 362 412" font-size="45">гильдии</text>
+            </svg>
             <img class="portrait" src="assets/portrait.webp" alt="">
         </figure>
         <figure class="map" role="img" aria-label="Карта гильдии"></figure>
         <figure class="secret-tower">
-            <img src="assets/secret-tower.svg" alt="Тайная башня">
+            <img src="assets/secret-tower.svg" alt="">
+            <svg role="img" aria-label="Тайная башня" class="lettering" viewBox="0 0 638 767" preserveAspectRatio="none">
+                <text x="20" y="74" font-size="47" word-spacing="14">Тайная башня</text>
+            </svg>
             <img class="tower" src="assets/tower.webp" alt="">
         </figure>
         <figure class="star-marquee">
@@ -81,8 +103,14 @@
                 <source media="(min-width: 2240px)" srcset="assets/join-guild-wide.svg">
                 <source media="(max-width: 395px)" srcset="assets/join-guild-small.svg">
                 <source media="(max-width: 599px)" srcset="assets/join-guild-mobile.svg">
-                <img src="assets/join-guild.svg" alt="Вступай в гильдию. Регистрируйся по QR-коду. Набор открыт.">
+                <img src="assets/join-guild.svg" alt="QR-код для регистрации">
             </picture>
+            <svg role="img" aria-label="Вступай в гильдию" class="lettering" viewBox="0 0 1920 947" preserveAspectRatio="none">
+                <text x="152 384 616 848 1080 1312 1544" y="318" font-size="205">Вступай</text>
+                <text x="154 338 428 620 812 1004 1196 1388 1580" y="642" font-size="170">в гильдию</text>
+            </svg>
+            <span class="ribbon registration">Регистрируйся</span>
+            <span class="ribbon recruitment">Набор открыт!</span>
         </footer>
     </main>
 </body>

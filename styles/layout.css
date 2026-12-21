@@ -40,10 +40,57 @@ body {
     height: 100%;
 }
 
-.poster > figure > img + img {
+.queen-portrait,
+.portrait,
+.tower,
+.lettering {
     position: absolute;
     top: 0;
     left: 0;
+}
+
+.lettering {
+    width: 100%;
+    height: 100%;
+    font-family: "Guild Display", sans-serif;
+    font-weight: 400;
+    fill: #2f2c29;
+}
+
+.portrait,
+.tower,
+.hand,
+.procession {
+    pointer-events: none;
+}
+
+.queen .lettering {
+    fill: #ffd299;
+}
+
+.scroll .lettering,
+.journey {
+    fill: #560b10;
+}
+
+.priestess .lettering,
+.secret-tower .lettering {
+    fill: black;
+}
+
+.guild text {
+    fill: #faebd3;
+    animation: wander 20s linear infinite;
+}
+
+@keyframes wander {
+    0%, 100% { transform: translate(0, 0); }
+    14% { transform: translate(102px, 125px); }
+    22% { transform: translate(50px, 195px); }
+    44% { transform: translate(-102px, -35px); }
+    60% { transform: translate(10px, -195px); }
+    74% { transform: translate(102px, -45px); }
+    91% { transform: translate(-65px, 195px); }
 }
 
 .hero,
@@ -62,6 +109,31 @@ body {
 
 .join-guild::before {
     background: linear-gradient(transparent 69%, #b7352085);
+}
+
+.join-guild {
+    container-type: inline-size;
+    --ribbon-size: 2.298cqw;
+    --ribbon-spacing: 0.31em;
+}
+
+.ribbon {
+    position: absolute;
+    top: 83.8%;
+    transform: translateY(-50%);
+    color: #ffd299;
+    font: 700 var(--ribbon-size) / 1 "Inter", Arial, sans-serif;
+    letter-spacing: var(--ribbon-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.registration {
+    left: 11.6%;
+}
+
+.recruitment {
+    left: 59.96%;
 }
 
 picture {
@@ -406,6 +478,24 @@ picture {
 }
 
 @media (min-width: 2240px) {
+    .hero .lettering,
+    .join-guild .lettering {
+        left: 12.5%;
+        width: 75%;
+    }
+
+    .join-guild {
+        --ribbon-size: 1.7234cqw;
+    }
+
+    .registration {
+        left: 21.2%;
+    }
+
+    .recruitment {
+        left: 57.47%;
+    }
+
     .poster {
         --poster-width: 2560;
         --poster-height: 5609;
@@ -1057,6 +1147,28 @@ picture {
 }
 
 @media (max-width: 599px) {
+    .join-guild .lettering {
+        top: 4.6%;
+        height: 71.9%;
+    }
+
+    .join-guild {
+        --ribbon-size: 2.791cqw;
+        --ribbon-spacing: 0.08em;
+    }
+
+    .ribbon {
+        top: 74.75%;
+    }
+
+    .registration {
+        left: 5.12%;
+    }
+
+    .recruitment {
+        left: 66.98%;
+    }
+
     .poster {
         --poster-width: 430;
         --poster-height: 5114;
@@ -1183,6 +1295,25 @@ picture {
 }
 
 @media (max-width: 395px) {
+    .join-guild .lettering {
+        top: 3.8%;
+        height: 60.2%;
+    }
+
+    .join-guild {
+        --ribbon-size: 3.889cqw;
+    }
+
+    .registration {
+        left: 49.72%;
+        top: 78.3%;
+    }
+
+    .recruitment {
+        left: 46.67%;
+        top: 64.07%;
+    }
+
     .poster {
         --poster-width: 360;
         --poster-height: 4842;
