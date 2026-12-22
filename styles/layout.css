@@ -3,35 +3,16 @@ body {
 }
 
 .poster {
-    position: relative;
+    display: grid;
     overflow: hidden;
-    overflow: clip;
     isolation: isolate;
-    aspect-ratio: var(--poster-width) / var(--poster-height);
 }
 
-/* Размеры и координаты в системе выбранного макета Figma. */
 .poster > * {
-    position: absolute;
-    --left: calc(100% * var(--x) / var(--poster-width));
-    --top: calc(100% * (var(--y) - var(--content-start)) / var(--poster-height));
-    --right: calc(100% * (var(--x) + var(--width)) / var(--poster-width));
-    --bottom: calc(100% * (var(--y) + var(--height) - var(--content-start)) / var(--poster-height));
-    left: var(--left);
-    top: var(--top);
-    right: calc(100% - var(--right));
-    bottom: calc(100% - var(--bottom));
+    position: relative;
+    min-width: 0;
+    min-height: 0;
     overflow: hidden;
-}
-
-/* Общую границу соседних секций округляем от начала плаката. */
-@supports (left: round(1px, 1px)) {
-    .poster > * {
-        left: round(var(--left), 1px);
-        top: round(var(--top), 1px);
-        right: calc(100% - round(var(--right), 1px));
-        bottom: calc(100% - round(var(--bottom), 1px));
-    }
 }
 
 img,
@@ -80,7 +61,6 @@ picture,
     fill: #ffd299;
 }
 
-.scroll .lettering,
 .journey {
     fill: #560b10;
 }
@@ -316,33 +296,26 @@ picture {
     background-color: #efb278;
 }
 
-.moon,
-.castle-route,
-.scroll {
+.moon {
     background-color: #ffd299;
+}
+
+.scroll {
+    --hand-glow: radial-gradient(ellipse 75% 64% at 50% 88%, #ffd299 28%, #2f2c29 100%);
+    background: var(--hand-glow);
+}
+
+.scroll .lettering {
+    fill: #faebd3;
+}
+
+.castle-route {
+    background-color: #2f2c29;
 }
 
 .castle-route img {
     object-fit: contain;
     object-position: center bottom;
-}
-
-@media (width > 1680px) {
-    .hero {
-        background: linear-gradient(#b7352085, transparent 22%, transparent 82%, #ffd299) #faebd3;
-    }
-}
-
-@media (width > 1680px), (max-width: 896px) {
-    .castle-route {
-        background-color: #faebd3;
-    }
-}
-
-@media (max-width: 1680px) {
-    .scroll {
-        background-color: #faebd3;
-    }
 }
 
 @media (599px < width <= 1152px), (1680px < width < 2240px) {
@@ -351,9 +324,9 @@ picture {
     }
 }
 
-@media (min-width: 2240px), (1152px < width <= 1680px) {
+@media (1152px < width <= 1680px) {
     .guild {
-        background-color: #efb278;
+        background-color: #ffd299;
     }
 
     .guild text {
@@ -361,9 +334,13 @@ picture {
     }
 }
 
-@media (1152px < width <= 1680px) {
+@media (min-width: 2240px) {
     .guild {
-        background-color: #ffd299;
+        background-color: #b73520;
+    }
+
+    .burst use:nth-child(odd) {
+        fill: #560b10;
     }
 }
 
@@ -445,20 +422,35 @@ picture {
     }
 }
 
-.dragon-border {
-    background-color: #560b10;
-}
-
+.dragon-border,
 .star-marquee,
-.star-pattern,
-.border-left,
-.border-right {
+.star-pattern {
     background-color: #2f2c29;
 }
 
+@media (width > 1680px), (896px < width <= 1360px), (395px < width <= 599px) {
+    .star-pattern {
+        background-color: #560b10;
+    }
+}
+
+@media (395px < width <= 599px) {
+    .sun {
+        background-color: #b73520;
+    }
+
+    .compass {
+        background-color: #2f2c29;
+    }
+
+    .scroll {
+        background-image: linear-gradient(#560b10, transparent 40%), var(--hand-glow);
+    }
+}
+
 .border-left,
 .border-right {
-    background: #2f2c29 url("../assets/star-pattern.svg") center / auto 100% no-repeat;
+    background: #2f2c29 url("../assets/star-pattern.svg?v=2") center / auto 100% no-repeat;
 }
 
 .star-marquee img,
@@ -518,6 +510,47 @@ picture {
     width: auto;
     top: 50%;
     translate: -50% -50%;
+}
+
+.queen,
+.pathfinders {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.artwork {
+    position: relative;
+    height: 100%;
+    min-width: 0;
+    justify-self: center;
+}
+
+.queen .artwork {
+    width: 100%;
+}
+
+.pathfinders .artwork {
+    aspect-ratio: 1920 / 1116;
+}
+
+@media (896px < width <= 1360px) {
+    .queen .artwork {
+        width: auto;
+        aspect-ratio: 811 / 1532;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 395px) {
+    .queen .artwork {
+        width: auto;
+        aspect-ratio: 430 / 812;
+    }
+
+    .dragon img {
+        object-fit: cover;
+    }
 }
 
 .pathfinders {
@@ -622,122 +655,42 @@ picture {
     }
 }
 
+/* Области плаката. Пропорции рядов и колонок задаёт сетка каждого макета. */
+.queen { grid-area: queen; }
+.castle-route { grid-area: castle-route; }
+.checkerboard { grid-area: checkerboard; }
+.sun { grid-area: sun; }
+.moon { grid-area: moon; }
+.star-pattern { grid-area: star-pattern; }
+.compass { grid-area: compass; }
+.scroll { grid-area: scroll; }
+.pathfinders { grid-area: pathfinders; }
+.guild { grid-area: guild; }
+.dragon { grid-area: dragon; }
+.priestess { grid-area: priestess; }
+.map { grid-area: map; }
+.secret-tower { grid-area: secret-tower; }
+.star-marquee { grid-area: star-marquee; }
+.join-guild { grid-area: join-guild; }
+.border-left { grid-area: border-left; }
+.border-right { grid-area: border-right; }
+.dragon-border { grid-area: dragon-border; }
+
 .poster {
-    --poster-width: 1920;
-    --content-start: 1340;
-    --poster-height: calc(6266 - var(--content-start));
-}
-
-.queen {
-    --x: 0;
-    --y: 1340;
-    --width: 798;
-    --height: 1532;
-}
-
-.castle-route {
-    --x: 798;
-    --y: 1340;
-    --width: 809;
-    --height: 489;
-}
-
-.checkerboard {
-    --x: 1607;
-    --y: 1340;
-    --width: 156;
-    --height: 489;
-}
-
-.sun {
-    --x: 1763;
-    --y: 1340;
-    --width: 157;
-    --height: 244;
-}
-
-.moon {
-    --x: 1763;
-    --y: 1584;
-    --width: 157;
-    --height: 245;
-}
-
-.star-pattern {
-    --x: 798;
-    --y: 1829;
-    --width: 493;
-    --height: 585;
-}
-
-.compass {
-    --x: 1291;
-    --y: 1829;
-    --width: 629;
-    --height: 1043;
-}
-
-.scroll {
-    --x: 798;
-    --y: 2414;
-    --width: 493;
-    --height: 458;
-}
-
-.pathfinders {
-    --x: 0;
-    --y: 2872;
-    --width: 1920;
-    --height: 1116;
-}
-
-.guild {
-    --x: 0;
-    --y: 4662;
-    --width: 1282;
-    --height: 657;
-}
-
-.dragon {
-    --x: 1282;
-    --y: 3988;
-    --width: 638;
-    --height: 564;
-}
-
-.priestess {
-    --x: 0;
-    --y: 3988;
-    --width: 604;
-    --height: 475;
-}
-
-.map {
-    --x: 604;
-    --y: 3988;
-    --width: 678;
-    --height: 475;
-}
-
-.secret-tower {
-    --x: 1282;
-    --y: 4552;
-    --width: 638;
-    --height: 767;
-}
-
-.star-marquee {
-    --x: 0;
-    --y: 4463;
-    --width: 1282;
-    --height: 199;
-}
-
-.join-guild {
-    --x: 0;
-    --y: 5319;
-    --width: 1920;
-    --height: 947;
+    aspect-ratio: 1920 / 4926;
+    grid-template-columns: 604fr 194fr 484fr 9fr 316fr 156fr 157fr;
+    grid-template-rows: 244fr 245fr 585fr 458fr 1116fr 475fr 89fr 110fr 657fr 947fr;
+    grid-template-areas:
+        "queen        queen        castle-route castle-route castle-route checkerboard sun"
+        "queen        queen        castle-route castle-route castle-route checkerboard moon"
+        "queen        queen        star-pattern star-pattern compass      compass      compass"
+        "queen        queen        scroll       scroll       compass      compass      compass"
+        "pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders"
+        "priestess    map          map          dragon       dragon       dragon       dragon"
+        "star-marquee star-marquee star-marquee dragon       dragon       dragon       dragon"
+        "star-marquee star-marquee star-marquee secret-tower secret-tower secret-tower secret-tower"
+        "guild        guild        guild        secret-tower secret-tower secret-tower secret-tower"
+        "join-guild   join-guild   join-guild   join-guild   join-guild   join-guild   join-guild";
 }
 
 @media (min-width: 2240px) {
@@ -759,622 +712,94 @@ picture {
     }
 
     .poster {
-        --poster-width: 2560;
-        --content-start: 1340;
-        --poster-height: calc(5609 - var(--content-start));
-    }
-
-    .queen {
-        --x: 0;
-        --y: 1340;
-        --width: 798;
-        --height: 1532;
-    }
-
-    .castle-route {
-        --x: 954;
-        --y: 1340;
-        --width: 809;
-        --height: 489;
-    }
-
-    .checkerboard {
-        --x: 798;
-        --y: 1340;
-        --width: 156;
-        --height: 489;
-    }
-
-    .sun {
-        --x: 1763;
-        --y: 1340;
-        --width: 157;
-        --height: 244;
-    }
-
-    .moon {
-        --x: 1763;
-        --y: 1584;
-        --width: 157;
-        --height: 245;
-    }
-
-    .star-pattern {
-        --x: 1427;
-        --y: 1829;
-        --width: 493;
-        --height: 585;
-    }
-
-    .compass {
-        --x: 798;
-        --y: 1829;
-        --width: 629;
-        --height: 1043;
-    }
-
-    .scroll {
-        --x: 1427;
-        --y: 2414;
-        --width: 493;
-        --height: 458;
-    }
-
-    .pathfinders {
-        --x: 320;
-        --y: 2872;
-        --width: 1920;
-        --height: 1116;
-    }
-
-    .guild {
-        --x: 0;
-        --y: 3988;
-        --width: 1278;
-        --height: 674;
-    }
-
-    .dragon {
-        --x: 1920;
-        --y: 1340;
-        --width: 640;
-        --height: 563;
-    }
-
-    .priestess {
-        --x: 1956;
-        --y: 3988;
-        --width: 604;
-        --height: 475;
-    }
-
-    .map {
-        --x: 1278;
-        --y: 3988;
-        --width: 678;
-        --height: 475;
-    }
-
-    .secret-tower {
-        --x: 1920;
-        --y: 2103;
-        --width: 640;
-        --height: 769;
-    }
-
-    .star-marquee {
-        --x: 1278;
-        --y: 4463;
-        --width: 1282;
-        --height: 199;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 4662;
-        --width: 2560;
-        --height: 947;
-    }
-
-    .border-left {
-        --x: 0;
-        --y: 2872;
-        --width: 320;
-        --height: 1116;
-    }
-
-    .border-right {
-        --x: 2240;
-        --y: 2872;
-        --width: 320;
-        --height: 1116;
-    }
-
-    .dragon-border {
-        --x: 1920;
-        --y: 1903;
-        --width: 640;
-        --height: 200;
+        aspect-ratio: 2560 / 4269;
+        grid-template-columns: 320fr 478fr 156fr 324fr 149fr 336fr 157fr 36fr 284fr 320fr;
+        grid-template-rows: 244fr 245fr 74fr 200fr 311fr 458fr 1116fr 475fr 199fr 947fr;
+        grid-template-areas:
+            "queen       queen       checkerboard castle-route castle-route castle-route sun          dragon        dragon        dragon"
+            "queen       queen       checkerboard castle-route castle-route castle-route moon         dragon        dragon        dragon"
+            "queen       queen       compass      compass      compass      star-pattern star-pattern dragon        dragon        dragon"
+            "queen       queen       compass      compass      compass      star-pattern star-pattern dragon-border dragon-border dragon-border"
+            "queen       queen       compass      compass      compass      star-pattern star-pattern secret-tower  secret-tower  secret-tower"
+            "queen       queen       compass      compass      compass      scroll       scroll       secret-tower  secret-tower  secret-tower"
+            "border-left pathfinders pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders   pathfinders   border-right"
+            "guild       guild       guild        guild        map          map          map          map           priestess     priestess"
+            "guild       guild       guild        guild        star-marquee star-marquee star-marquee star-marquee  star-marquee  star-marquee"
+            "join-guild  join-guild  join-guild   join-guild   join-guild   join-guild   join-guild   join-guild    join-guild    join-guild";
     }
 }
 
 @media (max-width: 1680px) {
     .poster {
-        --poster-width: 1440;
-        --content-start: 1005;
-        --poster-height: calc(5815 - var(--content-start));
-    }
-
-    .queen {
-        --x: 0;
-        --y: 1494;
-        --width: 811;
-        --height: 1532;
-    }
-
-    .castle-route {
-        --x: 0;
-        --y: 1005;
-        --width: 811;
-        --height: 489;
-    }
-
-    .checkerboard {
-        --x: 1283;
-        --y: 2048;
-        --width: 157;
-        --height: 489;
-    }
-
-    .sun {
-        --x: 1283;
-        --y: 2537;
-        --width: 157;
-        --height: 244;
-    }
-
-    .moon {
-        --x: 1283;
-        --y: 2781;
-        --width: 157;
-        --height: 245;
-    }
-
-    .star-pattern {
-        --x: 811;
-        --y: 2537;
-        --width: 472;
-        --height: 489;
-    }
-
-    .compass {
-        --x: 811;
-        --y: 1005;
-        --width: 629;
-        --height: 1043;
-    }
-
-    .scroll {
-        --x: 811;
-        --y: 2048;
-        --width: 472;
-        --height: 489;
-    }
-
-    .pathfinders {
-        --x: 0;
-        --y: 3026;
-        --width: 1440;
-        --height: 837;
-    }
-
-    .dragon {
-        --x: 0;
-        --y: 4541;
-        --width: 802;
-        --height: 564;
-    }
-
-    .priestess {
-        --x: 836;
-        --y: 3863;
-        --width: 604;
-        --height: 475;
-    }
-
-    .map {
-        --x: 0;
-        --y: 3863;
-        --width: 836;
-        --height: 475;
-    }
-
-    .secret-tower {
-        --x: 802;
-        --y: 4338;
-        --width: 638;
-        --height: 767;
-    }
-
-    .guild {
-        --x: 0;
-        --y: 4338;
-        --width: 361;
-        --height: 203;
-    }
-
-    .star-marquee {
-        --x: 361;
-        --y: 4338;
-        --width: 441;
-        --height: 203;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 5105;
-        --width: 1440;
-        --height: 710;
+        aspect-ratio: 1440 / 4810;
+        grid-template-columns: 361fr 450fr 472fr 157fr;
+        grid-template-rows: 489fr 554fr 489fr 244fr 245fr 837fr 475fr 203fr 564fr 710fr;
+        grid-template-areas:
+            "castle-route castle-route compass      compass"
+            "queen        queen        compass      compass"
+            "queen        queen        scroll       checkerboard"
+            "queen        queen        star-pattern sun"
+            "queen        queen        star-pattern moon"
+            "pathfinders  pathfinders  pathfinders  pathfinders"
+            "map          map          priestess    priestess"
+            "guild        star-marquee secret-tower secret-tower"
+            "dragon       dragon       secret-tower secret-tower"
+            "join-guild   join-guild   join-guild   join-guild";
     }
 }
 
 @media (max-width: 1360px) {
     .poster {
-        --poster-width: 1280;
-        --content-start: 1005;
-        --poster-height: calc(5815 - var(--content-start));
-    }
-
-    .queen {
-        --x: -80;
-        --y: 1005;
-        --width: 811;
-        --height: 1532;
-    }
-
-    .castle-route {
-        --x: 0;
-        --y: 2537;
-        --width: 809;
-        --height: 489;
-    }
-
-    .checkerboard {
-        --x: 1123;
-        --y: 2048;
-        --width: 157;
-        --height: 489;
-    }
-
-    .sun {
-        --x: 1123;
-        --y: 2537;
-        --width: 157;
-        --height: 244;
-    }
-
-    .moon {
-        --x: 1123;
-        --y: 2781;
-        --width: 157;
-        --height: 245;
-    }
-
-    .star-pattern {
-        --x: 809;
-        --y: 2537;
-        --width: 314;
-        --height: 489;
-    }
-
-    .compass {
-        --x: 731;
-        --y: 1005;
-        --width: 549;
-        --height: 1043;
-    }
-
-    .scroll {
-        --x: 731;
-        --y: 2048;
-        --width: 392;
-        --height: 489;
-    }
-
-    .pathfinders {
-        --x: -80;
-        --y: 3026;
-        --width: 1440;
-        --height: 837;
-    }
-
-    .dragon {
-        --x: 0;
-        --y: 4541;
-        --width: 642;
-        --height: 564;
-    }
-
-    .priestess {
-        --x: 0;
-        --y: 3863;
-        --width: 604;
-        --height: 475;
-    }
-
-    .map {
-        --x: 604;
-        --y: 3863;
-        --width: 676;
-        --height: 475;
-    }
-
-    .secret-tower {
-        --x: 642;
-        --y: 4338;
-        --width: 638;
-        --height: 767;
-    }
-
-    .guild {
-        --x: 0;
-        --y: 4338;
-        --width: 361;
-        --height: 203;
-    }
-
-    .star-marquee {
-        --x: 361;
-        --y: 4338;
-        --width: 281;
-        --height: 203;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 5105;
-        --width: 1280;
-        --height: 710;
+        aspect-ratio: 1280 / 4810;
+        grid-template-columns: 361fr 281fr 89fr 78fr 314fr 157fr;
+        grid-template-rows: 1043fr 489fr 244fr 245fr 837fr 475fr 203fr 564fr 710fr;
+        grid-template-areas:
+            "queen        queen        queen        compass      compass      compass"
+            "queen        queen        queen        scroll       scroll       checkerboard"
+            "castle-route castle-route castle-route castle-route star-pattern sun"
+            "castle-route castle-route castle-route castle-route star-pattern moon"
+            "pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders"
+            "priestess    priestess    map          map          map          map"
+            "guild        star-marquee secret-tower secret-tower secret-tower secret-tower"
+            "dragon       dragon       secret-tower secret-tower secret-tower secret-tower"
+            "join-guild   join-guild   join-guild   join-guild   join-guild   join-guild";
     }
 }
 
 @media (max-width: 1152px) {
     .poster {
-        --poster-width: 1024;
-        --content-start: 804;
-        --poster-height: calc(4652 - var(--content-start));
-    }
-
-    .queen {
-        --x: -64;
-        --y: 804;
-        --width: 649;
-        --height: 1226;
-    }
-
-    .castle-route {
-        --x: 251;
-        --y: 2030;
-        --width: 647;
-        --height: 391;
-    }
-
-    .checkerboard {
-        --x: 898;
-        --y: 804;
-        --width: 126;
-        --height: 391;
-    }
-
-    .sun {
-        --x: 898;
-        --y: 2030;
-        --width: 126;
-        --height: 195;
-    }
-
-    .moon {
-        --x: 898;
-        --y: 2225;
-        --width: 126;
-        --height: 196;
-    }
-
-    .star-pattern {
-        --x: 0;
-        --y: 2030;
-        --width: 251;
-        --height: 391;
-    }
-
-    .compass {
-        --x: 585;
-        --y: 1195;
-        --width: 439;
-        --height: 835;
-    }
-
-    .scroll {
-        --x: 585;
-        --y: 804;
-        --width: 313;
-        --height: 391;
-    }
-
-    .pathfinders {
-        --x: -64;
-        --y: 2421;
-        --width: 1152;
-        --height: 669;
-    }
-
-    .dragon {
-        --x: 510;
-        --y: 3470;
-        --width: 514;
-        --height: 451;
-    }
-
-    .priestess {
-        --x: 0;
-        --y: 3090;
-        --width: 483;
-        --height: 380;
-    }
-
-    .map {
-        --x: 483;
-        --y: 3090;
-        --width: 541;
-        --height: 380;
-    }
-
-    .secret-tower {
-        --x: 0;
-        --y: 3470;
-        --width: 510;
-        --height: 614;
-    }
-
-    .guild {
-        --x: 510;
-        --y: 3921;
-        --width: 290;
-        --height: 163;
-    }
-
-    .star-marquee {
-        --x: 800;
-        --y: 3921;
-        --width: 224;
-        --height: 163;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 4084;
-        --width: 1024;
-        --height: 568;
+        aspect-ratio: 1024 / 3848;
+        grid-template-columns: 251fr 259fr 75fr 215fr 98fr 126fr;
+        grid-template-rows: 391fr 835fr 195fr 196fr 669fr 380fr 451fr 163fr 568fr;
+        grid-template-areas:
+            "queen        queen        queen        scroll       scroll       checkerboard"
+            "queen        queen        queen        compass      compass      compass"
+            "star-pattern castle-route castle-route castle-route castle-route sun"
+            "star-pattern castle-route castle-route castle-route castle-route moon"
+            "pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders"
+            "priestess    priestess    map          map          map          map"
+            "secret-tower secret-tower dragon       dragon       dragon       dragon"
+            "secret-tower secret-tower guild        guild        star-marquee star-marquee"
+            "join-guild   join-guild   join-guild   join-guild   join-guild   join-guild";
     }
 }
 
 @media (max-width: 896px) {
     .poster {
-        --poster-width: 768;
-        --content-start: 603;
-        --poster-height: calc(4808 - var(--content-start));
-    }
-
-    .queen {
-        --x: -6;
-        --y: 603;
-        --width: 648;
-        --height: 1226;
-    }
-
-    .castle-route {
-        --x: 0;
-        --y: 1829;
-        --width: 642;
-        --height: 391;
-    }
-
-    .checkerboard {
-        --x: 642;
-        --y: 603;
-        --width: 126;
-        --height: 1226;
-    }
-
-    .sun {
-        --x: 642;
-        --y: 1829;
-        --width: 126;
-        --height: 195;
-    }
-
-    .moon {
-        --x: 642;
-        --y: 2024;
-        --width: 126;
-        --height: 196;
-    }
-
-    .star-pattern {
-        --x: 541;
-        --y: 3541;
-        --width: 244;
-        --height: 380;
-    }
-
-    .compass {
-        --x: -33;
-        --y: 2220;
-        --width: 834;
-        --height: 439;
-    }
-
-    .scroll {
-        --x: 473;
-        --y: 2659;
-        --width: 306;
-        --height: 380;
-    }
-
-    .pathfinders {
-        --x: -48;
-        --y: 3039;
-        --width: 864;
-        --height: 502;
-    }
-
-    .dragon {
-        --x: 383;
-        --y: 3921;
-        --width: 385;
-        --height: 339;
-    }
-
-    .priestess {
-        --x: -10;
-        --y: 2659;
-        --width: 483;
-        --height: 380;
-    }
-
-    .map {
-        --x: 0;
-        --y: 3541;
-        --width: 541;
-        --height: 380;
-    }
-
-    .secret-tower {
-        --x: 0;
-        --y: 3921;
-        --width: 383;
-        --height: 461;
-    }
-
-    .guild {
-        --x: 383;
-        --y: 4260;
-        --width: 217;
-        --height: 122;
-    }
-
-    .star-marquee {
-        --x: 600;
-        --y: 4260;
-        --width: 168;
-        --height: 122;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 4382;
-        --width: 768;
-        --height: 426;
+        aspect-ratio: 768 / 4205;
+        grid-template-columns: 383fr 90fr 68fr 59fr 42fr 126fr;
+        grid-template-rows: 1226fr 195fr 196fr 439fr 380fr 502fr 380fr 339fr 122fr 426fr;
+        grid-template-areas:
+            "queen        queen        queen        queen        queen        checkerboard"
+            "castle-route castle-route castle-route castle-route castle-route sun"
+            "castle-route castle-route castle-route castle-route castle-route moon"
+            "compass      compass      compass      compass      compass      compass"
+            "priestess    priestess    scroll       scroll       scroll       scroll"
+            "pathfinders  pathfinders  pathfinders  pathfinders  pathfinders  pathfinders"
+            "map          map          map          star-pattern star-pattern star-pattern"
+            "secret-tower dragon       dragon       dragon       dragon       dragon"
+            "secret-tower guild        guild        guild        star-marquee star-marquee"
+            "join-guild   join-guild   join-guild   join-guild   join-guild   join-guild";
     }
 }
 
@@ -1402,121 +827,23 @@ picture {
     }
 
     .poster {
-        --poster-width: 430;
-        --content-start: 812;
-        --poster-height: calc(5600 - var(--content-start));
-    }
-
-    .queen {
-        --x: 0;
-        --y: 812;
-        --width: 430;
-        --height: 812;
-    }
-
-    .castle-route {
-        --x: 0;
-        --y: 1624;
-        --width: 430;
-        --height: 260;
-    }
-
-    .checkerboard {
-        --x: 305;
-        --y: 2519;
-        --width: 125;
-        --height: 380;
-    }
-
-    .sun {
-        --x: 0;
-        --y: 1884;
-        --width: 126;
-        --height: 196;
-    }
-
-    .moon {
-        --x: 304;
-        --y: 1884;
-        --width: 126;
-        --height: 196;
-    }
-
-    .star-pattern {
-        --x: 126;
-        --y: 1884;
-        --width: 178;
-        --height: 196;
-    }
-
-    .compass {
-        --x: -202;
-        --y: 2080;
-        --width: 834;
-        --height: 439;
-    }
-
-    .scroll {
-        --x: 0;
-        --y: 2519;
-        --width: 305;
-        --height: 380;
-    }
-
-    .pathfinders {
-        --x: -217;
-        --y: 3238;
-        --width: 864;
-        --height: 502;
-    }
-
-    .dragon {
-        --x: 0;
-        --y: 4042;
-        --width: 430;
-        --height: 378;
-    }
-
-    .priestess {
-        --x: 0;
-        --y: 2899;
-        --width: 430;
-        --height: 339;
-    }
-
-    .map {
-        --x: 0;
-        --y: 3740;
-        --width: 430;
-        --height: 302;
-    }
-
-    .secret-tower {
-        --x: 0;
-        --y: 4556;
-        --width: 430;
-        --height: 517;
-    }
-
-    .guild {
-        --x: 0;
-        --y: 5073;
-        --width: 430;
-        --height: 232;
-    }
-
-    .star-marquee {
-        --x: 0;
-        --y: 4420;
-        --width: 430;
-        --height: 136;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 5305;
-        --width: 430;
-        --height: 295;
+        aspect-ratio: 430 / 4788;
+        grid-template-columns: 126fr 178fr 1fr 125fr;
+        grid-template-rows: 812fr 260fr 196fr 439fr 380fr 339fr 502fr 302fr 378fr 136fr 517fr 232fr 295fr;
+        grid-template-areas:
+            "queen        queen        queen        queen"
+            "castle-route castle-route castle-route castle-route"
+            "sun          star-pattern moon         moon"
+            "compass      compass      compass      compass"
+            "scroll       scroll       scroll       checkerboard"
+            "priestess    priestess    priestess    priestess"
+            "pathfinders  pathfinders  pathfinders  pathfinders"
+            "map          map          map          map"
+            "dragon       dragon       dragon       dragon"
+            "star-marquee star-marquee star-marquee star-marquee"
+            "secret-tower secret-tower secret-tower secret-tower"
+            "guild        guild        guild        guild"
+            "join-guild   join-guild   join-guild   join-guild";
     }
 }
 
@@ -1541,121 +868,23 @@ picture {
     }
 
     .poster {
-        --poster-width: 360;
-        --content-start: 812;
-        --poster-height: calc(5319 - var(--content-start));
-    }
-
-    .queen {
-        --x: -35;
-        --y: 812;
-        --width: 430;
-        --height: 812;
-    }
-
-    .castle-route {
-        --x: 0;
-        --y: 1624;
-        --width: 360;
-        --height: 218;
-    }
-
-    .checkerboard {
-        --x: 256;
-        --y: 2477;
-        --width: 104;
-        --height: 319;
-    }
-
-    .sun {
-        --x: 0;
-        --y: 2281;
-        --width: 126;
-        --height: 196;
-    }
-
-    .moon {
-        --x: 234;
-        --y: 2281;
-        --width: 126;
-        --height: 196;
-    }
-
-    .star-pattern {
-        --x: 126;
-        --y: 2281;
-        --width: 108;
-        --height: 196;
-    }
-
-    .compass {
-        --x: -237;
-        --y: 1842;
-        --width: 834;
-        --height: 439;
-    }
-
-    .scroll {
-        --x: 0;
-        --y: 2477;
-        --width: 256;
-        --height: 319;
-    }
-
-    .pathfinders {
-        --x: -252;
-        --y: 3079;
-        --width: 864;
-        --height: 502;
-    }
-
-    .dragon {
-        --x: -35;
-        --y: 4452;
-        --width: 430;
-        --height: 378;
-    }
-
-    .priestess {
-        --x: 0;
-        --y: 2796;
-        --width: 360;
-        --height: 283;
-    }
-
-    .map {
-        --x: -35;
-        --y: 3581;
-        --width: 430;
-        --height: 302;
-    }
-
-    .secret-tower {
-        --x: 0;
-        --y: 3883;
-        --width: 360;
-        --height: 433;
-    }
-
-    .guild {
-        --x: 0;
-        --y: 4830;
-        --width: 360;
-        --height: 194;
-    }
-
-    .star-marquee {
-        --x: 0;
-        --y: 4316;
-        --width: 430;
-        --height: 136;
-    }
-
-    .join-guild {
-        --x: 0;
-        --y: 5024;
-        --width: 360;
-        --height: 295;
+        aspect-ratio: 360 / 4507;
+        grid-template-columns: 126fr 108fr 22fr 104fr;
+        grid-template-rows: 812fr 218fr 439fr 196fr 319fr 283fr 502fr 302fr 433fr 136fr 378fr 194fr 295fr;
+        grid-template-areas:
+            "queen        queen        queen        queen"
+            "castle-route castle-route castle-route castle-route"
+            "compass      compass      compass      compass"
+            "sun          star-pattern moon         moon"
+            "scroll       scroll       scroll       checkerboard"
+            "priestess    priestess    priestess    priestess"
+            "pathfinders  pathfinders  pathfinders  pathfinders"
+            "map          map          map          map"
+            "secret-tower secret-tower secret-tower secret-tower"
+            "star-marquee star-marquee star-marquee star-marquee"
+            "dragon       dragon       dragon       dragon"
+            "guild        guild        guild        guild"
+            "join-guild   join-guild   join-guild   join-guild";
     }
 }
 
@@ -1671,7 +900,6 @@ picture {
     .dragon img {
         object-fit: contain;
     }
-
 }
 
 @media (max-width: 896px) {

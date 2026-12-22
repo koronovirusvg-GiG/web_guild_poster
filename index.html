@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Шире шаг — Гильдия путников</title>
     <link rel="preload" href="assets/fonts/guild-display.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/style.css?v=19">
+    <link rel="stylesheet" href="styles/style.css?v=22">
 </head>
 <body>
     <header class="hero">
@@ -17,15 +17,17 @@
     </header>
     <main class="poster">
         <div class="queen">
-            <img draggable="false" src="assets/queen.svg" alt="">
-            <img draggable="false" class="queen-portrait" src="assets/queen-portrait.webp" alt="">
-            <svg role="group" aria-label="Заказы короны" class="lettering" viewBox="0 0 798 1532" preserveAspectRatio="none">
-                <text x="261" y="1418" font-size="46">Заказы</text>
-                <text x="261" y="1477" font-size="46">короны</text>
-            </svg>
+            <div class="artwork">
+                <img draggable="false" src="assets/queen.svg" alt="">
+                <img draggable="false" class="queen-portrait" src="assets/queen-portrait.webp" alt="">
+                <svg role="group" aria-label="Заказы короны" class="lettering" viewBox="0 0 798 1532" preserveAspectRatio="none">
+                    <text x="261" y="1418" font-size="46">Заказы</text>
+                    <text x="261" y="1477" font-size="46">короны</text>
+                </svg>
+            </div>
         </div>
         <div class="castle-route">
-            <img draggable="false" src="assets/castle-route.svg?v=4" alt="Путь от замка к цели">
+            <img draggable="false" src="assets/castle-route.svg?v=6" alt="Путь от замка к цели">
         </div>
         <div class="checkerboard">
             <img draggable="false" src="assets/checkerboard.svg?v=3" alt="">
@@ -37,7 +39,7 @@
             <img draggable="false" src="assets/moon.svg?v=2" alt="">
         </div>
         <div class="star-pattern">
-            <img draggable="false" src="assets/star-pattern.svg" alt="">
+            <img draggable="false" src="assets/star-pattern.svg?v=2" alt="">
         </div>
         <div class="compass">
             <img draggable="false" src="assets/compass.svg?v=3" alt="Компас">
@@ -50,17 +52,19 @@
             <img draggable="false" class="hand" src="assets/hand-scroll.svg" alt="Рука со свитком гильдии">
         </div>
         <div class="pathfinders">
-            <img draggable="false" src="assets/pathfinders.svg" alt="">
-            <svg role="group" aria-label="Дорога к чудесам" class="lettering journey" viewBox="190 60 1540 130" preserveAspectRatio="none">
-                <text x="190" y="167" font-size="91" word-spacing="28">Дорога к чудесам</text>
-            </svg>
-            <div class="procession" aria-hidden="true">
-                <span class="scout"></span>
-                <span class="scout"></span>
-                <span class="scout"></span>
-                <span class="scout"></span>
-                <span class="scout"></span>
-                <span class="scout"></span>
+            <div class="artwork">
+                <img draggable="false" src="assets/pathfinders.svg" alt="">
+                <svg role="group" aria-label="Дорога к чудесам" class="lettering journey" viewBox="190 60 1540 130" preserveAspectRatio="none">
+                    <text x="190" y="167" font-size="91" word-spacing="28">Дорога к чудесам</text>
+                </svg>
+                <div class="procession" aria-hidden="true">
+                    <div class="scout"></div>
+                    <div class="scout"></div>
+                    <div class="scout"></div>
+                    <div class="scout"></div>
+                    <div class="scout"></div>
+                    <div class="scout"></div>
+                </div>
             </div>
         </div>
         <div class="guild">
