@@ -5,58 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Шире шаг — Гильдия путников</title>
     <link rel="preload" href="assets/fonts/guild-display.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles/style.css?v=7">
+    <link rel="stylesheet" href="styles/style.css?v=10">
 </head>
 <body>
     <main class="poster">
-        <h1 class="hero">
+        <header class="hero">
             <picture>
-                <source media="(min-width: 2240px)" srcset="assets/hero-wide.svg?v=3">
-                <img draggable="false" src="assets/hero.svg?v=3" alt="">
+                <source media="(width > 1680px)" srcset="assets/hero-wide.svg?v=5">
+                <img draggable="false" src="assets/hero.svg?v=5" alt="">
             </picture>
-            <svg role="group" aria-label="Шире шаг" class="lettering" viewBox="0 0 1920 1340" preserveAspectRatio="none">
-                <text x="143 549 954 1349" y="532" font-size="390">Шире</text>
-                <text x="139 681 1210" y="1142" font-size="520">Шаг</text>
-            </svg>
-        </h1>
-        <figure class="queen">
+            <h1>Шире <span>шаг</span></h1>
+        </header>
+        <div class="queen">
             <img draggable="false" src="assets/queen.svg" alt="">
             <img draggable="false" class="queen-portrait" src="assets/queen-portrait.webp" alt="">
             <svg role="group" aria-label="Заказы короны" class="lettering" viewBox="0 0 798 1532" preserveAspectRatio="none">
                 <text x="261" y="1418" font-size="46">Заказы</text>
                 <text x="261" y="1477" font-size="46">короны</text>
             </svg>
-        </figure>
-        <figure class="guild">
+        </div>
+        <div class="guild">
             <svg role="group" aria-label="Гильдия" class="lettering" viewBox="0 0 809 489" preserveAspectRatio="none">
                 <g>
                     <text x="100 187 273 360 445 532 619" y="285" font-size="83">Гильдия</text>
                 </g>
             </svg>
-        </figure>
-        <figure class="checkerboard">
+        </div>
+        <div class="checkerboard">
             <img draggable="false" src="assets/checkerboard.svg" alt="">
-        </figure>
-        <figure class="sun">
+        </div>
+        <div class="sun">
             <img draggable="false" src="assets/sun.svg" alt="">
-        </figure>
-        <figure class="moon">
+        </div>
+        <div class="moon">
             <img draggable="false" src="assets/moon.svg" alt="">
-        </figure>
-        <figure class="star-pattern">
+        </div>
+        <div class="star-pattern">
             <img draggable="false" src="assets/star-pattern.svg" alt="">
-        </figure>
-        <figure class="compass">
+        </div>
+        <div class="compass">
             <img draggable="false" src="assets/compass.svg" alt="Компас">
-        </figure>
-        <figure class="scroll">
+        </div>
+        <div class="scroll">
             <svg role="group" aria-label="Делай карты" class="lettering" viewBox="0 0 493 458" preserveAspectRatio="xMidYMin slice">
                 <text x="119" y="63" font-size="46">Делай</text>
                 <text x="119" y="121" font-size="46">карты</text>
             </svg>
             <img draggable="false" class="hand" src="assets/hand-scroll.svg" alt="Рука со свитком гильдии">
-        </figure>
-        <figure class="pathfinders">
+        </div>
+        <div class="pathfinders">
             <img draggable="false" src="assets/pathfinders.svg" alt="">
             <svg role="group" aria-label="Дорога к чудесам" class="lettering journey" viewBox="190 60 1540 130" preserveAspectRatio="none">
                 <text x="190" y="167" font-size="91" word-spacing="28">Дорога к чудесам</text>
@@ -69,32 +66,36 @@
                 <span class="scout"></span>
                 <span class="scout"></span>
             </div>
-        </figure>
-        <figure class="castle-route">
+        </div>
+        <div class="castle-route">
             <img draggable="false" src="assets/castle-route.svg" alt="Путь от замка к цели">
-        </figure>
-        <figure class="dragon">
+        </div>
+        <div class="dragon">
             <img draggable="false" src="assets/dragon.svg" alt="Дракон">
-        </figure>
-        <figure class="priestess">
+        </div>
+        <div class="priestess">
             <img draggable="false" src="assets/priestess.svg?v=3" alt="">
             <svg role="group" aria-label="Жрица гильдии" class="lettering" viewBox="0 0 604 475" preserveAspectRatio="none">
                 <text x="28 28 28 28 28" y="157 207 257 307 368" font-size="45">Жрица</text>
                 <text x="92 92 92 92 92 92 92" y="113 163 213 262 312 362 412" font-size="45">гильдии</text>
             </svg>
             <img draggable="false" class="portrait" src="assets/portrait.webp" alt="">
-        </figure>
-        <figure class="map" role="img" aria-label="Карта гильдии"></figure>
-        <figure class="secret-tower">
+        </div>
+        <div class="map">
+            <div class="map-frame">
+                <img draggable="false" src="assets/map.webp" alt="Карта гильдии">
+            </div>
+        </div>
+        <div class="secret-tower">
             <img draggable="false" src="assets/secret-tower.svg?v=3" alt="">
             <svg role="group" aria-label="Тайная башня" class="lettering" viewBox="0 0 638 767" preserveAspectRatio="none">
                 <text x="20" y="74" font-size="47" word-spacing="14">Тайная башня</text>
             </svg>
             <img draggable="false" class="tower" src="assets/tower.webp" alt="">
-        </figure>
-        <figure class="star-marquee">
+        </div>
+        <div class="star-marquee">
             <img draggable="false" src="assets/star-marquee.svg" alt="">
-        </figure>
+        </div>
         <div class="border-left" aria-hidden="true"></div>
         <div class="border-right" aria-hidden="true"></div>
         <div class="dragon-border" aria-hidden="true">

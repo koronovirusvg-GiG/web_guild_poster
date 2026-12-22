@@ -115,25 +115,39 @@ body {
     to { transform: translateY(204px); }
 }
 
-.hero,
-.join-guild {
-    background: #faebd3;
+.hero {
+    container-type: size;
+    background: linear-gradient(#b7352085, transparent 22%) #faebd3;
 }
 
-.hero::before,
+.hero h1 {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11cqh;
+    color: #2f2c29;
+    font: 400 20.3cqw / 1 "Guild Display", sans-serif;
+    letter-spacing: -.06em;
+}
+
+.hero h1 span {
+    font-size: 1.333em;
+    letter-spacing: -.07em;
+}
+
 .join-guild::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#b7352085, transparent 22%);
     pointer-events: none;
-}
-
-.join-guild::before {
     background: linear-gradient(transparent 69%, #b7352085);
 }
 
 .join-guild {
+    background: #faebd3;
     container-type: inline-size;
     --ribbon-size: 2.298cqw;
     --ribbon-spacing: 0.31em;
@@ -211,14 +225,17 @@ picture {
     }
 }
 
-.map,
-.checkerboard,
 .guild {
+    background-color: #2f2c29;
+}
+
+.map,
+.checkerboard {
     background-color: #560b10;
 }
 
-.map::before {
-    content: "";
+.map-frame {
+    overflow: hidden;
     position: absolute;
     height: 86.32%;
     aspect-ratio: 960 / 680;
@@ -226,17 +243,21 @@ picture {
     left: 50%;
     /* Видимая часть карты занимает x = 6…917 в кадре 960 px. */
     transform: translateX(-48.07%);
-    background: url("../assets/map.webp") no-repeat 0 0 / 700% 100%;
-    animation: fold 2.4s steps(6) infinite alternate;
+}
+
+.poster .map-frame img {
+    width: 700%;
+    max-width: none;
+    animation: fold 1.5s steps(6) infinite alternate;
 }
 
 @keyframes fold {
     0%, 20% {
-        background-position-x: 0;
+        transform: translateX(0);
     }
 
     80%, 100% {
-        background-position-x: 100%;
+        transform: translateX(calc(-600% / 7));
     }
 }
 
@@ -379,7 +400,7 @@ picture {
         animation-play-state: paused;
     }
 
-    .map::before {
+    .map-frame img {
         animation: none;
     }
 }
@@ -508,8 +529,44 @@ picture {
     --height: 947;
 }
 
+/* В Full HD используем пропорции широкого заголовка.
+   Остальной плакат сохраняет масштаб макета 1920. */
+@media (1680px < width < 2240px) {
+    body {
+        container-type: inline-size;
+    }
+
+    .poster {
+        --unit: calc(100cqw / var(--poster-width));
+        --hero-height: min(100svh, 100cqw * 1340 / 2560);
+        --offset: calc(1340 * var(--unit) - var(--hero-height));
+        aspect-ratio: auto;
+        height: calc(var(--poster-height) * var(--unit) - var(--offset));
+    }
+
+    .poster > * {
+        --top: calc(var(--y) * var(--unit) - var(--offset));
+        --bottom: calc((var(--y) + var(--height)) * var(--unit) - var(--offset));
+    }
+
+    .poster > .hero {
+        top: 0;
+    }
+
+    .hero img {
+        object-fit: contain;
+    }
+
+    .hero h1 {
+        font-size: 29.087cqh;
+    }
+}
+
 @media (min-width: 2240px) {
-    .hero .lettering,
+    .hero h1 {
+        font-size: 15.225cqw;
+    }
+
     .join-guild .lettering {
         left: 12.5%;
         width: 75%;
@@ -1178,6 +1235,18 @@ picture {
 }
 
 @media (max-width: 599px) {
+    .hero picture {
+        width: 100cqh;
+        height: 100cqw;
+        transform-origin: top left;
+        transform: translateX(100cqw) rotate(90deg);
+    }
+
+    .hero h1 {
+        gap: 32cqh;
+        transform: scaleY(1.25);
+    }
+
     .join-guild .lettering {
         top: 4.6%;
         height: 71.9%;
@@ -1202,124 +1271,124 @@ picture {
 
     .poster {
         --poster-width: 430;
-        --poster-height: 5114;
+        --poster-height: 5588;
     }
 
     .hero {
         --x: 0;
         --y: 0;
         --width: 430;
-        --height: 338;
+        --height: 812;
     }
 
     .queen {
         --x: 0;
-        --y: 338;
+        --y: 812;
         --width: 430;
         --height: 812;
     }
 
     .guild {
         --x: 0;
-        --y: 1150;
+        --y: 1624;
         --width: 430;
         --height: 260;
     }
 
     .checkerboard {
         --x: 305;
-        --y: 2045;
+        --y: 2519;
         --width: 131;
         --height: 380;
     }
 
     .sun {
         --x: 0;
-        --y: 1410;
+        --y: 1884;
         --width: 126;
         --height: 196;
     }
 
     .moon {
         --x: 304;
-        --y: 1410;
+        --y: 1884;
         --width: 126;
         --height: 196;
     }
 
     .star-pattern {
         --x: 126;
-        --y: 1410;
+        --y: 1884;
         --width: 178;
         --height: 196;
     }
 
     .compass {
         --x: -202;
-        --y: 1606;
+        --y: 2080;
         --width: 834;
         --height: 439;
     }
 
     .scroll {
         --x: 0;
-        --y: 2045;
+        --y: 2519;
         --width: 305;
         --height: 380;
     }
 
     .pathfinders {
         --x: -217;
-        --y: 2764;
+        --y: 3238;
         --width: 864;
         --height: 502;
     }
 
     .castle-route {
         --x: 0;
-        --y: 3266;
+        --y: 3740;
         --width: 430;
         --height: 220;
     }
 
     .dragon {
         --x: 0;
-        --y: 3788;
+        --y: 4262;
         --width: 430;
         --height: 378;
     }
 
     .priestess {
         --x: 0;
-        --y: 2425;
+        --y: 2899;
         --width: 430;
         --height: 339;
     }
 
     .map {
         --x: 0;
-        --y: 3486;
+        --y: 3960;
         --width: 430;
         --height: 302;
     }
 
     .secret-tower {
         --x: 0;
-        --y: 4302;
+        --y: 4776;
         --width: 430;
         --height: 517;
     }
 
     .star-marquee {
         --x: 0;
-        --y: 4166;
+        --y: 4640;
         --width: 430;
         --height: 136;
     }
 
     .join-guild {
         --x: 0;
-        --y: 4819;
+        --y: 5293;
         --width: 430;
         --height: 295;
     }
@@ -1347,124 +1416,124 @@ picture {
 
     .poster {
         --poster-width: 360;
-        --poster-height: 4842;
+        --poster-height: 5371;
     }
 
     .hero {
         --x: 0;
         --y: 0;
         --width: 360;
-        --height: 283;
+        --height: 812;
     }
 
     .queen {
         --x: -35;
-        --y: 283;
+        --y: 812;
         --width: 430;
         --height: 812;
     }
 
     .guild {
         --x: 0;
-        --y: 1095;
+        --y: 1624;
         --width: 360;
         --height: 218;
     }
 
     .checkerboard {
         --x: 305;
-        --y: 1948;
+        --y: 2477;
         --width: 131;
         --height: 380;
     }
 
     .sun {
         --x: 0;
-        --y: 1752;
+        --y: 2281;
         --width: 126;
         --height: 196;
     }
 
     .moon {
         --x: 234;
-        --y: 1752;
+        --y: 2281;
         --width: 126;
         --height: 196;
     }
 
     .star-pattern {
         --x: 126;
-        --y: 1752;
+        --y: 2281;
         --width: 108;
         --height: 196;
     }
 
     .compass {
         --x: -237;
-        --y: 1313;
+        --y: 1842;
         --width: 834;
         --height: 439;
     }
 
     .scroll {
         --x: 0;
-        --y: 1948;
+        --y: 2477;
         --width: 305;
         --height: 380;
     }
 
     .pathfinders {
         --x: -252;
-        --y: 2611;
+        --y: 3140;
         --width: 864;
         --height: 502;
     }
 
     .castle-route {
         --x: 0;
-        --y: 3113;
+        --y: 3642;
         --width: 360;
         --height: 185;
     }
 
     .dragon {
         --x: -35;
-        --y: 4169;
+        --y: 4698;
         --width: 430;
         --height: 378;
     }
 
     .priestess {
         --x: 0;
-        --y: 2328;
+        --y: 2857;
         --width: 360;
         --height: 283;
     }
 
     .map {
         --x: -35;
-        --y: 3298;
+        --y: 3827;
         --width: 430;
         --height: 302;
     }
 
     .secret-tower {
         --x: 0;
-        --y: 3600;
+        --y: 4129;
         --width: 360;
         --height: 433;
     }
 
     .star-marquee {
         --x: 0;
-        --y: 4033;
+        --y: 4562;
         --width: 430;
         --height: 136;
     }
 
     .join-guild {
         --x: 0;
-        --y: 4547;
+        --y: 5076;
         --width: 360;
         --height: 295;
     }
