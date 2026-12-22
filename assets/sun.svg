@@ -4,7 +4,6 @@
         @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important } }
     </style>
   <g>
-    <rect width="157" height="244" fill="#B73520"/>
     <g style="transform-box:fill-box;transform-origin:center;animation:motion0 20s linear infinite">
       <path d="M89.04 103.69L108 91.84L96.26 110.86L143.71 121.83L96.31 133.04L108.16 152.01L89.13 140.26L78.17 187.71L66.96 140.32L48 152.16L59.74 133.14L12.29 122.17L59.68 110.96L47.84 92L66.86 103.75L77.83 56.29L89.04 103.69Z" fill="#FFD299"/>
     </g>
