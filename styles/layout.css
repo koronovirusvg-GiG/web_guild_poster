@@ -14,9 +14,9 @@ body {
 .poster > * {
     position: absolute;
     --left: calc(100% * var(--x) / var(--poster-width));
-    --top: calc(100% * var(--y) / var(--poster-height));
+    --top: calc(100% * (var(--y) - var(--content-start)) / var(--poster-height));
     --right: calc(100% * (var(--x) + var(--width)) / var(--poster-width));
-    --bottom: calc(100% * (var(--y) + var(--height)) / var(--poster-height));
+    --bottom: calc(100% * (var(--y) + var(--height) - var(--content-start)) / var(--poster-height));
     left: var(--left);
     top: var(--top);
     right: calc(100% - var(--right));
@@ -34,8 +34,8 @@ body {
     }
 }
 
-.poster img,
-.poster picture {
+img,
+picture {
     display: block;
     width: 100%;
     height: 100%;
@@ -58,8 +58,8 @@ body {
     fill: #2f2c29;
 }
 
-.poster img,
-.poster picture,
+img,
+picture,
 .procession {
     pointer-events: none;
     user-select: none;
@@ -116,8 +116,18 @@ body {
 }
 
 .hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1920 / 1340;
+    max-height: 100vh;
+    max-height: 100svh;
     container-type: size;
     background: linear-gradient(#b7352085, transparent 22%) #faebd3;
+}
+
+.hero img {
+    object-fit: contain;
 }
 
 .hero h1 {
@@ -129,13 +139,43 @@ body {
     justify-content: center;
     gap: 11cqh;
     color: #2f2c29;
-    font: 400 20.3cqw / 1 "Guild Display", sans-serif;
+    font: 400 29.09cqh / 1 "Guild Display", sans-serif;
     letter-spacing: -.06em;
 }
 
 .hero h1 span {
     font-size: 1.333em;
     letter-spacing: -.07em;
+}
+
+@media (min-aspect-ratio: 5/3), (min-width: 1681px) {
+    .hero {
+        aspect-ratio: 2560 / 1340;
+    }
+}
+
+@media (max-width: 599px) and (max-aspect-ratio: 4/5) {
+    .hero {
+        height: 100vh;
+        height: 100svh;
+    }
+
+    .hero picture {
+        width: 100cqh;
+        height: 100cqw;
+        transform-origin: top left;
+        transform: translateX(100cqw) rotate(90deg);
+    }
+
+    .hero img {
+        object-fit: fill;
+    }
+
+    .hero h1 {
+        font-size: min(20.3cqw, 15cqh);
+        gap: 32cqh;
+        transform: scaleY(1.25);
+    }
 }
 
 .join-guild::before {
@@ -407,14 +447,8 @@ picture {
 
 .poster {
     --poster-width: 1920;
-    --poster-height: 6266;
-}
-
-.hero {
-    --x: 0;
-    --y: 0;
-    --width: 1920;
-    --height: 1340;
+    --content-start: 1340;
+    --poster-height: calc(6266 - var(--content-start));
 }
 
 .queen {
@@ -529,44 +563,7 @@ picture {
     --height: 947;
 }
 
-/* В Full HD используем пропорции широкого заголовка.
-   Остальной плакат сохраняет масштаб макета 1920. */
-@media (1680px < width < 2240px) {
-    body {
-        container-type: inline-size;
-    }
-
-    .poster {
-        --unit: calc(100cqw / var(--poster-width));
-        --hero-height: min(100svh, 100cqw * 1340 / 2560);
-        --offset: calc(1340 * var(--unit) - var(--hero-height));
-        aspect-ratio: auto;
-        height: calc(var(--poster-height) * var(--unit) - var(--offset));
-    }
-
-    .poster > * {
-        --top: calc(var(--y) * var(--unit) - var(--offset));
-        --bottom: calc((var(--y) + var(--height)) * var(--unit) - var(--offset));
-    }
-
-    .poster > .hero {
-        top: 0;
-    }
-
-    .hero img {
-        object-fit: contain;
-    }
-
-    .hero h1 {
-        font-size: 29.087cqh;
-    }
-}
-
 @media (min-width: 2240px) {
-    .hero h1 {
-        font-size: 15.225cqw;
-    }
-
     .join-guild .lettering {
         left: 12.5%;
         width: 75%;
@@ -586,14 +583,8 @@ picture {
 
     .poster {
         --poster-width: 2560;
-        --poster-height: 5609;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 2560;
-        --height: 1340;
+        --content-start: 1340;
+        --poster-height: calc(5609 - var(--content-start));
     }
 
     .queen {
@@ -733,14 +724,8 @@ picture {
 @media (max-width: 1680px) {
     .poster {
         --poster-width: 1440;
-        --poster-height: 6472;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 1440;
-        --height: 1005;
+        --content-start: 1005;
+        --poster-height: calc(6472 - var(--content-start));
     }
 
     .queen {
@@ -859,14 +844,8 @@ picture {
 @media (max-width: 1360px) {
     .poster {
         --poster-width: 1280;
-        --poster-height: 6472;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 1280;
-        --height: 1005;
+        --content-start: 1005;
+        --poster-height: calc(6472 - var(--content-start));
     }
 
     .queen {
@@ -985,14 +964,8 @@ picture {
 @media (max-width: 1152px) {
     .poster {
         --poster-width: 1024;
-        --poster-height: 5178;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 1024;
-        --height: 804;
+        --content-start: 804;
+        --poster-height: calc(5178 - var(--content-start));
     }
 
     .queen {
@@ -1111,14 +1084,8 @@ picture {
 @media (max-width: 896px) {
     .poster {
         --poster-width: 768;
-        --poster-height: 5202;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 768;
-        --height: 603;
+        --content-start: 603;
+        --poster-height: calc(5202 - var(--content-start));
     }
 
     .queen {
@@ -1235,18 +1202,6 @@ picture {
 }
 
 @media (max-width: 599px) {
-    .hero picture {
-        width: 100cqh;
-        height: 100cqw;
-        transform-origin: top left;
-        transform: translateX(100cqw) rotate(90deg);
-    }
-
-    .hero h1 {
-        gap: 32cqh;
-        transform: scaleY(1.25);
-    }
-
     .join-guild .lettering {
         top: 4.6%;
         height: 71.9%;
@@ -1271,14 +1226,8 @@ picture {
 
     .poster {
         --poster-width: 430;
-        --poster-height: 5588;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 430;
-        --height: 812;
+        --content-start: 812;
+        --poster-height: calc(5588 - var(--content-start));
     }
 
     .queen {
@@ -1416,14 +1365,8 @@ picture {
 
     .poster {
         --poster-width: 360;
-        --poster-height: 5371;
-    }
-
-    .hero {
-        --x: 0;
-        --y: 0;
-        --width: 360;
-        --height: 812;
+        --content-start: 812;
+        --poster-height: calc(5371 - var(--content-start));
     }
 
     .queen {
