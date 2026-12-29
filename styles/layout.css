@@ -939,3 +939,51 @@ picture {
         height: 5.58%;
     }
 }
+
+.author-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(32px, 4vw, 96px) 6%;
+    background: #2f2c29;
+    color: #faebd3;
+    font: 700 clamp(16px, 1.4vw, 32px)/1.4 "Inter", sans-serif;
+}
+
+.author-footer h2 {
+    margin-bottom: 0.4em;
+    font: 400 clamp(24px, 2.6vw, 64px)/1.15 "Guild Display", sans-serif;
+}
+
+.author-footer p {
+    margin: 0;
+    color: #ffd299;
+}
+
+.author-footer address {
+    display: grid;
+    gap: 0.6em;
+    font-style: normal;
+}
+
+.author-footer address > * {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    overflow-wrap: anywhere;
+}
+
+.author-footer address > *::before {
+    content: "";
+    flex: 0 0 1.2em;
+    aspect-ratio: 1;
+    background: #ffd299;
+    clip-path: polygon(50% 0, 57% 33%, 78% 22%, 67% 43%, 100% 50%, 67% 57%, 78% 78%, 57% 67%, 50% 100%, 43% 67%, 22% 78%, 33% 57%, 0 50%, 33% 43%, 22% 22%, 43% 33%);
+}
+
+@media (max-width: 767px) {
+    .author-footer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
